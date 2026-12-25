@@ -1932,6 +1932,6 @@ const _auto=ACT.auto;ACT.auto=()=>{if(G.mb&&uBat()||G.mbw&&!uBat())return toast(
 const _chg=planChange;planChange=function(c,t){if(c==='stepin'&&t.value&&G.M){simTo(t.value);return true}return _chg(c,t)};
 const _sold=sell;sell=function(t,b,r){_sold(t,b,r);if(typeof V!=='undefined'&&V==='auc'){const p=P[S.auc.id];setTimeout(()=>banner('SOLD',`${p.n} to ${TM[t].ab} for ${cr(b)}`,t),30)}};
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#cine .cslide');if(c&&!e.target.closest('button')){clearTimeout(intro.t);const L=[...document.querySelectorAll('#cine .cslide')],i=L.indexOf(c);c.classList.remove('on');if(i+1<L.length)L[i+1].classList.add('on');else cend()}});
-if(!S)title();
+if(!S){/* reopen straight into the running career, not the title */const h=loadLS();let ok=0;if(h){try{unpack(h);G={};V=S.phase==='auction'?'auc':S.phase==='plan'?'plan':S.phase==='retain'?'retain':'hub';render();ok=1}catch(e){S=null}}if(!ok)title()}
 </script>
 <script>if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
