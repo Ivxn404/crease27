@@ -926,12 +926,12 @@ const TM=[
 {ab:'CSK',n:'Chennai Super Kings',c:'#f9cd05',d:'#0f4c97',t:'#1b1600',v:'CHE',v2:null,cap:'Ruturaj Gaikwad',won:[2010,2011,2018,2021,2023]},
 {ab:'MI',n:'Mumbai Indians',c:'#2f7fd6',d:'#d1ab3e',t:'#fff',v:'MUM',v2:null,cap:'Rohit Sharma',won:[2013,2015,2017,2019,2020]},
 {ab:'RCB',n:'Royal Challengers Bengaluru',c:'#e03a3e',d:'#d9b464',t:'#fff',v:'BLR',v2:'RAI',cap:'Rajat Patidar',won:[2025,2026]},
-{ab:'KKR',n:'Kolkata Knight Riders',c:'#8a63c9',d:'#d5b047',t:'#fff',v:'KOL',v2:null,cap:'Rinku Singh',won:[2012,2014,2024]},
+{ab:'KKR',n:'Kolkata Knight Riders',c:'#8a63c9',d:'#d5b047',t:'#fff',v:'KOL',v2:null,cap:'Ben Stokes',won:[2012,2014,2024]},
 {ab:'RR',n:'Rajasthan Royals',c:'#ea4c9d',d:'#254aa5',t:'#fff',v:'JAI',v2:'GUW',cap:'Riyan Parag',won:[2008]},
 {ab:'SRH',n:'Sunrisers Hyderabad',c:'#f7711f',d:'#1c1c1c',t:'#1c0c00',v:'HYD',v2:null,cap:'Pat Cummins',won:[2016]},
 {ab:'DC',n:'Delhi Capitals',c:'#3d72d9',d:'#e23b45',t:'#fff',v:'DEL',v2:null,cap:'KL Rahul',won:[]},
 {ab:'PBKS',n:'Punjab Kings',c:'#ee4b53',d:'#c8ccd2',t:'#fff',v:'MUL',v2:'DHA',cap:'Shreyas Iyer',won:[]},
-{ab:'LSG',n:'Lucknow Super Giants',c:'#19b0d8',d:'#f28b2c',t:'#00222c',v:'LKO',v2:null,cap:'Aiden Markram',won:[]},
+{ab:'LSG',n:'Lucknow Super Giants',c:'#19b0d8',d:'#f28b2c',t:'#00222c',v:'LKO',v2:null,cap:'Nicholas Pooran',won:[]},
 {ab:'GT',n:'Gujarat Titans',c:'#8fa3cf',d:'#c5a35a',t:'#101a33',v:'AHM',v2:null,cap:'Shubman Gill',won:[2022]}];
 const PAST=[[2008,4],[2009,-1],[2010,0],[2011,0],[2012,3],[2013,1],[2014,3],[2015,1],[2016,5],[2017,1],[2018,0],[2019,1],[2020,1],[2021,0],[2022,9],[2023,0],[2024,3],[2025,2],[2026,2]];
 const NAT={IN:'India',AU:'Australia',EN:'England',SA:'South Africa',NZ:'New Zealand',WI:'West Indies',AF:'Afghanistan',SL:'Sri Lanka',BD:'Bangladesh',ZW:'Zimbabwe',IE:'Ireland',NL:'Netherlands',SC:'Scotland',US:'USA'};
@@ -1075,7 +1075,7 @@ const D0=y=>new Date(Date.UTC(y,2,27)),MON=['Jan','Feb','Mar','Apr','May','Jun',
 function dayS(y,d){const x=new Date(D0(y).getTime()+d*864e5);return x.getUTCDate()+' '+MON[x.getUTCMonth()]}
 const dow=(y,d)=>new Date(D0(y).getTime()+d*864e5).getUTCDay();
 function dstr(){return S.phase==='season'||S.phase==='playoff'?dayS(S.year,S.day)+' '+S.year:S.phase==='pre'?'Pre-season '+S.year:S.phase==='review'?'June '+S.year:'Nov '+(S.year-1)}
-function newGame(user,mode,o={}){P={};_xb={};S={ver:2,user,mode,year:2027,phase:'pre',day:0,P,T:[],fx:[],news:[],inbox:[],nid:1,pid:1,hist:[],rec:{},staff:[],ui:{},trust:60,imp:o.imp??1,diff:o.diff??1,deep:o.deep??1,back:null,tr:{int:1,foc:'bal',ind:{}},mt:[],obj:[],auc:null,pitchReq:'',gm:o.gm||'You',rep:50,seasons:0};
+function newGame(user,mode,o={}){P={};_xb={};S={ver:2,cap27:1,user,mode,year:2027,phase:'pre',day:0,P,T:[],fx:[],news:[],inbox:[],nid:1,pid:1,hist:[],rec:{},staff:[],ui:{},trust:60,imp:o.imp??1,diff:o.diff??1,deep:o.deep??1,back:null,tr:{int:1,foc:'bal',ind:{}},mt:[],obj:[],auc:null,pitchReq:'',gm:o.gm||'You',rep:50,seasons:0};
  TM.forEach((t,i)=>{S.T.push({id:i,cap:null,purse:0,rtm:0,lock:[],xi:null,tact:0});for(const l of SQ[t.ab]){const id=S.pid++;P[id]=mkP(l,{id,tid:i})}});
  for(const l of POOL.concat(AUTO)){const id=S.pid++;P[id]=mkP(l,{id})}for(const l of WORLD){const id=S.pid++;P[id]=mkP(l,{id});P[id].hold=1}
  S.T.forEach((t,i)=>{const c=Object.values(P).find(p=>p.n===TM[i].cap&&p.tid===i);t.cap=c?c.id:null;t.purse=Math.max(0,r2(130-paid(i)))});
@@ -1250,7 +1250,7 @@ function aucEnd(){const A=S.auc;A.st='done';A.id=null;const free=Object.values(P
  return A}
 function closeAuction(){const A=S.auc,lab=S.pl&&S.pl.lab;planReview();S.lastAuc={y:S.year,type:A.type,top:A.sold.slice().sort((a,b)=>b[2]-a[2]).slice(0,12).map(x=>[P[x[0]].n,x[1],x[2],rd(P[x[0]].o)])};S.auc=null;S.megaNow=0;S.T.forEach((t,i)=>{fixCap(i);t.rtm=0});Object.values(P).forEach(p=>{if(p.tid<0)delete p.last});S.pl=null;_xb={};startPre();if(lab&&lab.t){const x=labFix(lab);if(x)S.T[S.user].xi=x}S.needCap=1;const r9=S.T.map((t,i)=>i).filter(i=>i!==S.user&&P[S.T[i].cap]);news('Captains named: '+r9.map(i=>TM[i].ab+' '+P[S.T[i].cap].n).join(', ')+'.');tradeOffer()}
 function pack(){const s={...S,P:{}};for(const[i,p]of Object.entries(P)){const q={...p};delete q.ba;delete q.bo;delete q.o;s.P[i]=q}return JSON.stringify(s)}
-function unpack(j){S=typeof j==='string'?JSON.parse(j):j;P=S.P;_sc={};_xb={};S.deep??=1;if((S.rv||0)<3&&S.year===2027&&!S.fx.some(f=>f.r)&&!S.hist.length){/* new ratings for a career that has not started */const B={};for(const k in SQ)for(const l of SQ[k])B[l.split('|')[0]]=l;for(const l of[...POOL,...WORLD,...AUTO])B[l.split('|')[0]]=l;for(const p of Object.values(P))if(B[p.n]){const q=mkP(B[p.n],{id:p.id});p.a=q.a;p.pot=q.pot;p.pos=q.pos;p.o0=p.p0=undefined}}S.rv=3;for(const p of Object.values(P)){if(p.a.length<15)p.a.push(LEAD[p.n]||55+hsh(p.n)%15);calc(p)}ghosts();return S}
+function unpack(j){S=typeof j==='string'?JSON.parse(j):j;P=S.P;_sc={};_xb={};S.deep??=1;if((S.rv||0)<3&&S.year===2027&&!S.fx.some(f=>f.r)&&!S.hist.length){/* new ratings for a career that has not started */const B={};for(const k in SQ)for(const l of SQ[k])B[l.split('|')[0]]=l;for(const l of[...POOL,...WORLD,...AUTO])B[l.split('|')[0]]=l;for(const p of Object.values(P))if(B[p.n]){const q=mkP(B[p.n],{id:p.id});p.a=q.a;p.pot=q.pot;p.pos=q.pos;p.o0=p.p0=undefined}}S.rv=3;if(!S.cap27&&S.year===2027&&!S.hist.length){/* 2027 captains announced after the auction */S.cap27=1;for(const[i,n]of[[3,'Ben Stokes'],[8,'Nicholas Pooran']]){if(i===S.user)continue;const c=Object.values(P).find(p=>p.n===n&&p.tid===i);if(c)S.T[i].cap=c.id}}for(const p of Object.values(P)){if(p.a.length<15)p.a.push(LEAD[p.n]||55+hsh(p.n)%15);calc(p)}ghosts();return S}
 </script>
 <script>
 /* ===== AUCTION STRATEGY: squad audit, needs, wish lists, plans, slot-aware bidding ===== */
